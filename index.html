@@ -1,0 +1,1328 @@
+<!DOCTYPE html><html lang="bn"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SURESHOT_SHUVO</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&amp;family=Outfit:wght@700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #030f07; font-family: 'Outfit', sans-serif; color: #ffffff; }
+
+  #bg-iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: none; z-index: 1; }
+  #war-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+  /* ==================== প্রিমিয়াম এনিমেশন Keyframes ==================== */
+  @keyframes kSpinCW { to { transform: rotate(360deg); } }
+  @keyframes kSpinCCW { to { transform: rotate(-360deg); } }
+  @keyframes kFloatBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  @keyframes kLogoPulse {
+    0%, 100% { transform: scale(1); filter: brightness(1.04) contrast(1.06) saturate(1.12); }
+    50% { transform: scale(1.07); filter: brightness(1.14) contrast(1.12) saturate(1.22); }
+  }
+  @keyframes kLaserHoriz { 0% { top: 6%; opacity: 0.25; } 50% { top: 90%; opacity: 1; } 100% { top: 6%; opacity: 0.25; } }
+  @keyframes kLaserOrbH { 0% { top: -8%; opacity: 0; } 20% { opacity: 1; } 50% { top: 102%; opacity: 1; } 70%, 100% { top: 110%; opacity: 0; } }
+  @keyframes kLaserOrbV { 0% { left: -8%; opacity: 0; } 20% { opacity: 1; } 50% { left: 102%; opacity: 1; } 70%, 100% { left: 110%; opacity: 0; } }
+  @keyframes kLaserDiag1 { 0% { transform: translate(-110%, -110%) rotate(45deg); opacity: 0; } 30% { opacity: 0.95; } 70%, 100% { transform: translate(110%, 110%) rotate(45deg); opacity: 0; } }
+  @keyframes kLaserDiag2 { 0% { transform: translate(110%, -110%) rotate(-45deg); opacity: 0; } 30% { opacity: 0.9; } 70%, 100% { transform: translate(-110%, 110%) rotate(-45deg); opacity: 0; } }
+  @keyframes kDiagShine { 0% { left: -140%; opacity: 0; } 24% { opacity: 0.85; } 55%, 100% { left: 155%; opacity: 0; } }
+  @keyframes kSideLaserUpDown { 0% { top: -40%; opacity: 0.4; } 50% { top: 104%; opacity: 1; } 100% { top: -40%; opacity: 0.4; } }
+  @keyframes kChakraSpin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.09); } 100% { transform: rotate(360deg) scale(1); } }
+  @keyframes kInfPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); text-shadow: 0 0 8px #ffe600, 0 0 14px #ffaa00; }
+    50% { transform: scale(1.18) rotate(8deg); text-shadow: 0 0 14px #ffffff, 0 0 22px #ffe600, 0 0 28px #00ff88; }
+  }
+  @keyframes kRibbonLaser { 0% { left: -45%; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { left: 120%; opacity: 0; } }
+  @keyframes kVipNameGlow {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 230, 0, 0.85)) drop-shadow(0 0 12px rgba(70, 239, 130, 0.65)); }
+    50% { transform: scale(1.03); filter: drop-shadow(0 0 14px rgba(255, 230, 0, 1)) drop-shadow(0 0 20px rgba(0, 245, 255, 0.95)); }
+  }
+  @keyframes kAuraPulse {
+    0%, 100% { box-shadow: 0 10px 24px rgba(0,0,0,0.92), 0 0 18px rgba(28, 255, 120, 0.82), 0 0 10px rgba(255, 215, 0, 0.8); }
+    50% { box-shadow: 0 14px 32px rgba(0,0,0,0.96), 0 0 30px rgba(64, 255, 140, 1), 0 0 18px rgba(255, 230, 0, 1); }
+  }
+  @keyframes kGreenAuraPulse {
+    0%, 100% { box-shadow: 0 10px 26px rgba(0,0,0,0.92), 0 0 24px rgba(0, 255, 136, 0.95), 0 0 12px rgba(102, 255, 178, 0.85); }
+    50% { box-shadow: 0 14px 34px rgba(0,0,0,0.96), 0 0 36px rgba(0, 255, 140, 1), 0 0 20px rgba(0, 245, 255, 0.8); }
+  }
+  @keyframes kSigGlow {
+    0%, 100% {
+      text-shadow:
+        2.2px 0 0 #063d16, -2.2px 0 0 #063d16, 0 2.2px 0 #063d16, 0 -2.2px 0 #063d16,
+        2.2px 2.2px 0 #063d16, -2.2px 2.2px 0 #063d16, 0 4px 0 #6b3d00,
+        0 0 14px rgba(255, 215, 0, 0.85);
+    }
+    50% {
+      text-shadow:
+        2.2px 0 0 #063d16, -2.2px 0 0 #063d16, 0 2.2px 0 #063d16, 0 -2.2px 0 #063d16,
+        2.2px 2.2px 0 #063d16, -2.2px 2.2px 0 #063d16, 0 4px 0 #6b3d00,
+        0 0 20px rgba(255, 229, 0, 1), 0 0 34px rgba(255, 170, 0, 0.9);
+    }
+  }
+  @keyframes winScreenZoom { 0% { transform: scale(0.45); opacity: 0; } 65% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes confettiFall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
+
+  /* ==================== ফোল্ডিং মিনি লোগো আইকন ==================== */
+  #foldedIcon {
+    display: none; position: fixed; top: 0; left: 0; z-index: 9999; width: 58px; height: 58px; border-radius: 50%; padding: 3.5px;
+    background: linear-gradient(145deg, #fffbe0, #ffd700, #a85500, #ffe600); cursor: grab; user-select: none; touch-action: none;
+    align-items: center; justify-content: center; animation: kFloatBob 2.4s ease-in-out infinite, kAuraPulse 2.2s ease-in-out infinite;
+  }
+  #foldedIcon::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px dashed #ffe600; animation: kSpinCW 5s linear infinite; pointer-events: none; }
+  #foldedIcon .fold-inner { position: relative; z-index: 2; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 2px solid #01280f; pointer-events: none; }
+  #foldedIcon img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kLogoPulse 2.6s ease-in-out infinite; }
+  #foldedIcon .fold-pill { position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); background: #012a10; border: 1px solid #ffd700; color: #ffe600; font-family: 'Orbitron', sans-serif; font-size: 6px; font-weight: 900; padding: 1px 5px; border-radius: 99px; white-space: nowrap; }
+
+  /* ==================== কমপ্যাক্ট বক্স (বড় হবে না, ভেতরের সব বড় বড় শো হবে) ==================== */
+  #widget { position: fixed; top: 0; left: 0; z-index: 5000; width: min(258px, 87vw); transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  #widget.win-expanded { width: min(282px, 91vw); }
+
+  /* স্ক্রিনশটের মতো ৩ডি রয়্যাল ক্রাউন ও ডুয়াল উইংস */
+  .top-crown-rig { position: relative; z-index: 25; width: 100%; height: 48px; margin-bottom: -15px; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; animation: kFloatBob 2.6s ease-in-out infinite; }
+  .top-crown-rig svg { width: 108%; height: 56px; overflow: visible; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.95)) drop-shadow(0 0 12px rgba(255, 215, 0, 0.85)); }
+
+  /* স্ক্রিনশটের সেম ৩ডি ডাবল-বেভেল মেটালিক গোল্ড ফ্রেম */
+  .gold-chassis {
+    position: relative; z-index: 5; border-radius: 25px; padding: 4.5px;
+    background: linear-gradient(155deg, #fffce0 0%, #ffe033 18%, #ffb300 42%, #8a4200 62%, #ffd700 84%, #fff8c4 100%);
+    border: 1.5px solid #4d2200;
+    animation: kAuraPulse 2.3s ease-in-out infinite;
+  }
+  .gold-chassis.is-login-chassis {
+    background: linear-gradient(145deg, #ffffff 0%, #8cffc4 22%, #00a844 50%, #005c26 75%, #69ffa9 100%);
+    border-color: #99ffc6;
+    animation: kGreenAuraPulse 2s ease-in-out infinite;
+  }
+
+  /* স্ক্রিনশটের সেম টু সেম কালার: ডিপ অবসিডিয়ান-ইন্ডিগো বেস + ইলেকট্রিক পার্পল গ্লো ও বর্ডার */
+  .card {
+    position: relative; z-index: 1; border-radius: 20px; padding: 9px 7px 8px;
+    background:
+      radial-gradient(circle at 28% 45%, rgba(0, 132, 60, 0.48), transparent 48%),
+      radial-gradient(circle at 75% 48%, rgba(32, 170, 80, 0.45), transparent 50%),
+      linear-gradient(180deg, #02280f 0%, #01140a 55%, #001005 100%);
+    border: 2.2px solid #00ff88;
+    box-shadow: inset 0 0 12px rgba(0, 200, 90, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+    overflow: visible;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* ==================== হাই-লেভেল সবুজ লগইন মোড ==================== */
+  .card.is-login-mode {
+    background: linear-gradient(165deg, #00c853 0%, #00702c 48%, #00290f 100%);
+    border: 2.2px solid #b3ffdc;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.75), inset 0 0 22px rgba(0, 255, 140, 0.9);
+  }
+
+  .card-gloss-clip { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; pointer-events: none; z-index: 1; }
+  .card-gloss-clip::after { content: ""; position: absolute; top: -20%; left: -140%; width: 48%; height: 140%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent); transform: skewX(-25deg); animation: kDiagShine 3.2s ease-in-out infinite; }
+  #dragHandle { cursor: grab; user-select: none; touch-action: none; }
+  #dragHandle:active { cursor: grabbing; }
+
+  /* ==================== দুই পাশে লেজার লাইট + ঘূর্ণায়মান ∞ চরকা/শনি এনিমেশন ==================== */
+  .side-laser {
+    position: absolute; top: 14px; bottom: 14px; width: 4px; border-radius: 99px; z-index: 24; pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, #00f5ff 18%, #00ff88 50%, #ffe600 82%, transparent 100%);
+    box-shadow: 0 0 10px #00f5ff, 0 0 16px #00ff88, 0 0 6px #ffffff;
+    overflow: hidden;
+  }
+  .side-laser-l { left: -5px; }
+  .side-laser-r { right: -5px; }
+  .side-laser::after {
+    content: ""; position: absolute; left: -1px; right: -1px; height: 42%; border-radius: 99px;
+    background: linear-gradient(180deg, transparent, #ffffff, #ffe600, #00f5ff, #ffffff, transparent);
+    box-shadow: 0 0 14px #ffffff, 0 0 18px #ffe600;
+    animation: kSideLaserUpDown 1.2s ease-in-out infinite;
+  }
+  .side-laser-r::after { animation-delay: 0.6s; }
+
+  /* দুই পাশের চরকা/শনি (∞) এনিমেটেড মেডালিয়ন */
+  .side-inf {
+    position: absolute; top: 43%; transform: translateY(-50%); z-index: 34; width: 29px; height: 29px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2a2a00, #000000);
+    border: 2.2px solid #ffe600;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.95), 0 0 12px rgba(255, 230, 0, 1), 0 0 16px rgba(0, 255, 136, 0.85);
+    pointer-events: none;
+  }
+  .side-inf::before {
+    content: ""; position: absolute; inset: -5px; border-radius: 50%;
+    border: 2.4px dashed #00f5ff;
+    border-top-color: #ffe600;
+    border-bottom-color: #00ff88;
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.85);
+    animation: kChakraSpin 2.2s linear infinite;
+  }
+  .side-inf-r::before { animation-direction: reverse; }
+  .side-inf .inf-glyph {
+    position: relative; z-index: 2; color: #ffe600; font-size: 16px; font-weight: 900; line-height: 1;
+    animation: kInfPulse 1.4s ease-in-out infinite;
+  }
+  .side-inf-l { left: -16px; }
+  .side-inf-r { right: -16px; }
+
+  /* টপ ৩টি পিল (স্ক্রিনশটের সেম টু সেম কালার) */
+  .top-pills-row { position: relative; z-index: 10; display: grid; grid-template-columns: 1.06fr 1.24fr 0.82fr; gap: 4px; margin-bottom: 7px; }
+  .hud-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    background: linear-gradient(180deg, #062812 0%, #010a05 100%); border: 1.6px solid #00ff66; border-radius: 99px;
+    padding: 3.5px 4px; font-family: 'Orbitron', sans-serif; font-size: 7.8px; font-weight: 900; color: #ffffff; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 0 10px rgba(0, 255, 102, 0.85), 0 0 0 1.3px rgba(255, 215, 0, 0.8);
+  }
+  .hud-pill.time-pill-top {
+    background: linear-gradient(180deg, #ff54e0 0%, #e012ae 55%, #8a0070 100%);
+    border-color: #ffb3e6;
+    box-shadow: inset 0 1.2px 0 rgba(255,255,255,0.5), 0 0 12px rgba(255, 42, 212, 0.9), 0 0 0 1.3px rgba(255, 215, 0, 0.8);
+  }
+  .hud-pill svg { width: 10px; height: 10px; flex-shrink: 0; }
+  .hud-pill.mkt-toggle {
+    background: linear-gradient(180deg, #3ba0ff 0%, #0a48e0 55%, #04227f 100%); border-color: #a8e4ff; cursor: pointer;
+    box-shadow: inset 0 1.2px 0 rgba(255,255,255,0.5), 0 0 11px rgba(0, 120, 255, 0.9), 0 0 0 1.3px rgba(255, 215, 0, 0.8);
+  }
+  .hud-pill.mkt-toggle:active { transform: scale(0.94); }
+  #apiSyncPill { cursor: pointer; }
+  .live-green { color: #00ff44; text-shadow: 0 0 8px rgba(0,255,68,0.88); }
+
+  /* ==================== সবুজ হ্যাকার লগইন প্যানেল ==================== */
+  .login-box {
+    position: relative; z-index: 10; padding: 10px 8px 8px; text-align: center;
+    border-radius: 15px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(0, 255, 136, 0.28) 0%, rgba(0, 62, 30, 0.65) 100%);
+    border: 1.5px solid rgba(160, 255, 214, 0.85);
+    box-shadow: inset 0 0 16px rgba(0, 255, 140, 0.55);
+  }
+  #loginHackerCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .login-content { position: relative; z-index: 3; }
+  .login-badge-vip {
+    display: inline-block; margin-bottom: 6px; padding: 2px 10px; border-radius: 99px;
+    background: linear-gradient(90deg, #00d95a, #66ffa6, #00d95a); border: 1.2px solid #ffffff;
+    font-family: 'Orbitron', sans-serif; font-size: 7.5px; font-weight: 900; letter-spacing: 1px; color: #ffffff;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.95);
+  }
+  .login-logo-mini {
+    width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; padding: 3px;
+    background: linear-gradient(145deg, #ffffff, #4dffa6, #00b84d, #00f5ff);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.95), 0 0 10px rgba(255, 255, 255, 0.7);
+    animation: kFloatBob 2.4s ease-in-out infinite;
+  }
+  .login-logo-mini img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #ffffff; animation: kLogoPulse 2.6s ease-in-out infinite; }
+  .login-box input {
+    width: 100%; background: rgba(0, 44, 22, 0.88); border: 1.8px solid #70ffb4; color: #ffffff; padding: 8px;
+    border-radius: 11px; font-size: 12px; font-family: 'Orbitron', sans-serif; font-weight: 900; text-align: center; outline: none; margin-bottom: 6px; user-select: text;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 0 14px rgba(0, 255, 140, 0.65);
+  }
+  .login-box input::placeholder { color: #b3ffdc; opacity: 0.85; }
+  #loginMsg { font-family: 'Orbitron', sans-serif; font-size: 8.5px; font-weight: 900; color: #ffe600; min-height: 12px; margin-bottom: 5px; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+  .act-unlock {
+    width: 100%; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #7cffc8 0%, #00b84d 52%, #005c26 100%);
+    color: #ffffff; border: 1.8px solid #ffffff; padding: 8.5px; border-radius: 11px;
+    font-weight: 900; cursor: pointer; font-size: 11px; font-family: 'Orbitron', sans-serif; letter-spacing: 1px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 0 18px rgba(0, 255, 136, 0.95), 0 4px 10px rgba(0,0,0,0.75);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+  .act-unlock::after { content: ""; position: absolute; top: -20%; left: -140%; width: 45%; height: 140%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); transform: skewX(-25deg); animation: kDiagShine 2.4s ease-in-out infinite; }
+
+  /* ==================== মেইন ২-কলাম সেকশন (কমপ্যাক্ট কিন্তু সব বড় বড় শো) ==================== */
+  .main-grid { position: relative; z-index: 10; display: grid; grid-template-columns: 94px 1fr; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .left-col { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+
+  /* গোল্ডেন এলইডি রিং + টাইট গ্রুপ লোগো + মাল্টি-লেজার এনিমেশন */
+  .ball-ring-stage { position: relative; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; animation: kFloatBob 2.5s ease-in-out infinite; }
+  .led-segments-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, #fffbe0 0deg 6deg, #ffaa00 6deg 9.5deg, rgba(80, 24, 0, 0.35) 9.5deg 12.85deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7.5px), #000 calc(100% - 7px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 7.5px), #000 calc(100% - 7px));
+    animation: kSpinCW 6s linear infinite; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 1)) drop-shadow(0 0 16px rgba(255, 140, 0, 0.85));
+  }
+  .ball-purple-sphere {
+    position: relative; z-index: 3; width: 77px; height: 77px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #33cc66 0%, #00a844 55%, #00331a 100%);
+    border: 2.5px solid #d0fed9;
+    box-shadow: 0 0 16px rgba(0, 200, 90, 0.98), 0 0 8px rgba(255, 255, 255, 0.85);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .ball-purple-sphere img#groupLogoImg {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+    animation: kLogoPulse 2.2s ease-in-out infinite;
+  }
+  /* নানা রকমের লেজার লাইট এনিমেশন লোগোর ভেতরে */
+  .orb-laser-radar {
+    position: absolute; inset: -15%; z-index: 4; pointer-events: none;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 245, 255, 0.45) 18deg, rgba(255, 230, 0, 0.35) 30deg, transparent 46deg);
+    animation: kSpinCW 2.1s linear infinite;
+  }
+  .orb-laser-radar-2 {
+    position: absolute; inset: -15%; z-index: 4; pointer-events: none;
+    background: conic-gradient(from 180deg, transparent 0deg, rgba(0, 255, 136, 0.38) 16deg, transparent 36deg);
+    animation: kSpinCCW 2.7s linear infinite;
+  }
+  .orb-laser-beam-h { position: absolute; left: -5%; width: 110%; height: 2.5px; z-index: 5; background: linear-gradient(90deg, transparent, #00f5ff, #ffffff, #ffe600, transparent); box-shadow: 0 0 10px #00f5ff, 0 0 12px #ffe600; pointer-events: none; animation: kLaserOrbH 1.9s ease-in-out infinite; }
+  .orb-laser-beam-v { position: absolute; top: -5%; height: 110%; width: 2.2px; z-index: 5; background: linear-gradient(180deg, transparent, #00ff88, #ffffff, #00f5ff, transparent); box-shadow: 0 0 10px #00ff88, 0 0 12px #00f5ff; pointer-events: none; animation: kLaserOrbV 2.3s ease-in-out infinite; }
+  .orb-laser-diag-1 { position: absolute; left: -30%; top: 48%; width: 160%; height: 2px; z-index: 5; background: linear-gradient(90deg, transparent, #ffffff, #ffe600, transparent); box-shadow: 0 0 8px #ffe600; pointer-events: none; animation: kLaserDiag1 2.6s ease-in-out infinite; }
+  .orb-laser-diag-2 { position: absolute; left: -30%; top: 48%; width: 160%; height: 2px; z-index: 5; background: linear-gradient(90deg, transparent, #00f5ff, #00ff88, transparent); box-shadow: 0 0 8px #00f5ff; pointer-events: none; animation: kLaserDiag2 2.9s ease-in-out infinite; }
+
+  /* গ্লসি 3D @SHUVO_Ai পিল (বড় লেখা, স্ক্রিনশটের সেম কালার) */
+  .color-shot-pill {
+    width: 100%; text-align: center; padding: 5px 4px; border-radius: 99px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 900; letter-spacing: 0.3px; white-space: nowrap;
+    border: 1.8px solid #ffc9dc; text-shadow: 0 1.5px 3px rgba(0,0,0,0.8);
+  }
+  .color-shot-pill.is-red { background: linear-gradient(180deg, #ff3f6e 0%, #c8001f 52%, #6b000f 100%); color: #ffffff; border-color: #ffd1dc; box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), 0 0 14px rgba(255, 23, 68, 0.95); }
+  .color-shot-pill.is-green { background: linear-gradient(180deg, #ff6fae 0%, #e8003f 52%, #7a0018 100%); color: #ffffff; border-color: #ffc9dc; box-shadow: inset 0 2px 0 rgba(255,255,255,0.68), 0 0 14px rgba(255, 23, 68, 0.95); }
+
+  /* ডান কলাম: বড় ৩-ডিজিট PERIOD + বিশাল BIG/SMALL + বড় TIME */
+  .right-col { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .info-pill-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    background: linear-gradient(180deg, #05200f 0%, #010a05 100%); border: 1.7px solid #00ff66;
+    border-radius: 99px; padding: 4px 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.38), 0 0 11px rgba(0, 255, 102, 0.75);
+  }
+  .info-lbl { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; }
+  .period-val-gold { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 900; color: #ffe600; letter-spacing: 1.2px; line-height: 1; text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 12px rgba(255, 230, 0, 0.8); }
+  .time-val-cyan { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 900; color: #00f0ff; letter-spacing: 0.6px; line-height: 1; text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 12px rgba(0, 240, 255, 0.85); }
+
+  .sig-royal-box {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #4dff74 0%, #00d92e 48%, #007a1a 100%);
+    border: 2.4px solid #ffd700; border-radius: 14px; padding: 6px 2px; text-align: center;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 0 22px rgba(255, 215, 0, 0.9), 0 0 14px rgba(0, 255, 102, 0.9);
+  }
+  .sig-laser-sweep-h { position: absolute; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #00f5ff, #ffffff, #ffe600, transparent); box-shadow: 0 0 10px #ffffff, 0 0 14px #00f5ff; pointer-events: none; z-index: 2; animation: kLaserHoriz 1.6s ease-in-out infinite; }
+  .sig-diag-shine { position: absolute; top: -20%; left: -140%; width: 45%; height: 150%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent); transform: skewX(-25deg); pointer-events: none; z-index: 2; animation: kDiagShine 2.5s ease-in-out infinite; }
+  #sigLabel { position: relative; z-index: 3; font-family: 'Outfit', sans-serif; font-size: 42px; font-weight: 900; letter-spacing: 1.5px; color: #ffe600; line-height: 1; animation: kSigGlow 2s ease-in-out infinite; }
+  #sigLabel.is-small { font-size: 32px; letter-spacing: 0.6px; }
+
+  /* মাঝের ⚡ PREMIUM VIP MOD'z পিল */
+  .mid-summary-strip {
+    position: relative; z-index: 10; overflow: hidden;
+    background: linear-gradient(180deg, #a13bff 0%, #6200d9 55%, #2a006b 100%);
+    border: 1.6px solid #dc9eff; border-radius: 99px; padding: 5px 6px; margin-bottom: 6px;
+    text-align: center; font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 900; color: #ffffff; letter-spacing: 0.5px;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.48), 0 0 14px rgba(140, 40, 255, 0.85);
+  }
+  .mid-summary-strip .bolt-glow { color: #ffe600; filter: drop-shadow(0 0 8px rgba(255, 230, 0, 1)); font-size: 14px; line-height: 1; }
+  .mid-summary-strip::after { content: ""; position: absolute; top: -20%; left: -140%; width: 40%; height: 150%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transform: skewX(-25deg); animation: kDiagShine 2.8s ease-in-out infinite; pointer-events: none; }
+
+  /* বটম ৩টি বাটন (স্ক্রিনশটের সেম টু সেম কালার + বড় লেখা) */
+  .bottom-btn-row { position: relative; z-index: 10; display: grid; grid-template-columns: 1.44fr 1fr 0.76fr; gap: 5px; }
+  .b-btn-win, .b-btn-hide, .b-btn-bolt {
+    position: relative; overflow: hidden; height: 33px; border-radius: 11px; border: 1.8px solid #ffffff; color: #ffffff;
+    font-family: 'Outfit', sans-serif; font-size: 12.2px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.68), 0 3px 8px rgba(0,0,0,0.75); text-shadow: 0 1.5px 3px rgba(0,0,0,0.8);
+  }
+  .b-btn-win { background: linear-gradient(180deg, #ffc42a 0%, #ff7a00 52%, #b34000 100%); border-color: #ffd700; box-shadow: inset 0 2px 0 rgba(255,255,255,0.68), 0 0 12px rgba(255, 150, 0, 0.85); }
+  .b-btn-win.active { background: linear-gradient(180deg, #00ff88 0%, #00b350 55%, #00662c 100%); border-color: #ffffff; }
+  .b-btn-hide { background: linear-gradient(180deg, #45c8ff 0%, #0a6cf0 52%, #003880 100%); border-color: #b8ecff; box-shadow: inset 0 2px 0 rgba(255,255,255,0.68), 0 0 12px rgba(0, 136, 255, 0.8); }
+  .b-btn-bolt { background: linear-gradient(180deg, #4dff6a 0%, #00c22e 55%, #006b13 100%); border-color: #d1ffd6; box-shadow: inset 0 2px 0 rgba(255,255,255,0.75), 0 0 12px rgba(0, 255, 102, 0.9); font-size: 16.5px; }
+  .b-btn-win:active, .b-btn-hide:active, .b-btn-bolt:active { transform: scale(0.95); }
+
+  /* ==================== স্ক্রিনশটের মতো ডুয়াল-উইং VIP রিবন: SURESHOT_SHUVO ==================== */
+  .bottom-ribbon-stage { position: relative; z-index: 15; margin: -6px auto 0; width: 108%; margin-left: -4%; height: 42px; pointer-events: none; }
+  .bottom-ribbon-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.95)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.85)); }
+  .bottom-ribbon-content {
+    position: relative; z-index: 3; width: 100%; height: 34px; padding: 3px 22px 0;
+    display: flex; align-items: center; justify-content: center; gap: 6px; overflow: hidden;
+  }
+  .ribbon-laser-sweep {
+    position: absolute; top: 0; bottom: 0; width: 30%; left: -45%; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 245, 255, 0.55) 35%, rgba(255, 255, 255, 0.92) 50%, rgba(0, 255, 136, 0.65) 65%, transparent 100%);
+    transform: skewX(-24deg);
+    animation: kRibbonLaser 2s ease-in-out infinite;
+  }
+  .ribbon-logo { position: relative; z-index: 3; width: 21px; height: 21px; border-radius: 50%; object-fit: cover; border: 1.6px solid #ffe600; flex-shrink: 0; box-shadow: 0 0 10px rgba(255, 230, 0, 0.95); animation: kLogoPulse 2.4s ease-in-out infinite; }
+  .bottom-brand-text {
+    position: relative; z-index: 3; font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 900; font-style: italic; letter-spacing: 0.6px; white-space: nowrap;
+    animation: kVipNameGlow 1.9s ease-in-out infinite;
+  }
+  .brand-w { color: #ffffff; text-shadow: 0 0 8px rgba(255, 255, 255, 0.85); }
+  .brand-g { color: #ffe600; text-shadow: 0 0 10px rgba(255, 230, 0, 1); }
+
+  /* ==================== বক্সের ভেতরেই রঙিন WIN চার্ট ==================== */
+  #winChartPanel { display: none; margin-top: 7px; background: #021a0d; border: 1.6px solid #ffd700; border-radius: 10px; padding: 5px; text-align: left; position: relative; z-index: 12; }
+  #winChartPanel.open { display: block; }
+  .win-chart-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 215, 0, 0.45); padding-bottom: 4px; margin-bottom: 4px; font-family: 'Orbitron', sans-serif; font-size: 8.5px; font-weight: 900; color: #00ff88; }
+  .win-chart-ctrl { display: flex; gap: 3px; align-items: center; }
+  .wc-btn { padding: 2px 5px; border-radius: 4px; font-family: 'Orbitron', sans-serif; font-size: 7px; font-weight: 900; cursor: pointer; border: 1px solid; background: rgba(255,255,255,0.14); color: #fff; border-color: #fff; text-decoration: none; }
+  .wc-btn.tg { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+  .wc-btn.clr { background: #9f1239; border-color: #ff5252; color: #ffffff; }
+  .win-chart-scroll { max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+  .win-chart-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 3px 6px; border-radius: 6px; border: 1px solid; font-family: 'Outfit', sans-serif; font-size: 8.5px; font-weight: 800; }
+  .wc-tag { padding: 1px 6px; border-radius: 99px; font-family: 'Orbitron', sans-serif; font-size: 6.5px; font-weight: 900; color: #04060a; }
+
+  /* ==================== ফুল-স্ক্রিন WIN এনিমেশন ==================== */
+  #winFullscreenOverlay { position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(0, 68, 28, 0.72) 0%, rgba(2, 12, 6, 0.78) 100%); pointer-events: none; overflow: hidden; }
+  #winFullscreenOverlay.show { display: flex; }
+  .win-confetti-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .win-confetti { position: absolute; width: 8px; height: 13px; top: -10%; border-radius: 3px; animation: confettiFall 1.05s linear forwards; }
+  .win-hero-card { position: relative; z-index: 5; padding: 18px 24px; border-radius: 20px; background: linear-gradient(160deg, #065f34 0%, #022614 100%); border: 2.2px solid #00ff66; box-shadow: 0 0 42px rgba(0, 255, 102, 0.92); text-align: center; animation: winScreenZoom 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .win-hero-crown { font-size: 36px; line-height: 1; margin-bottom: 4px; }
+  .win-hero-title { font-family: 'Orbitron', sans-serif; font-size: 30px; font-weight: 900; letter-spacing: 3px; color: #00ff66; text-shadow: 0 0 18px #00ff66, 0 0 30px #ffffff; }
+  .win-hero-meta { margin-top: 5px; font-family: 'Orbitron', sans-serif; font-size: 10.5px; font-weight: 800; color: #ffd700; }
+  .win-hero-brand { margin-top: 3px; font-family: 'Orbitron', sans-serif; font-size: 9px; color: #ffffff; opacity: 0.95; }
+
+  /* ==================== SB_AUTH লগইন সিস্টেম ইন্টিগ্রেশন স্টাইল ==================== */
+  #pass.auth-invalid { border-color: #ff2d55 !important; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 0 16px rgba(255, 30, 80, 0.85) !important; }
+  #pass:disabled, #login-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  #login-reveal { border-radius: 10px !important; background: linear-gradient(180deg, #7cffc8 0%, #00b84d 100%) !important; border: 1.5px solid #ffffff !important; color: #ffffff !important; box-shadow: 0 2px 8px rgba(30, 64, 100, 0.25), 0 0 14px rgba(0, 255, 136, 0.9) !important; }
+</style>
+</head>
+<body>
+
+<iframe id="bg-iframe" src="https://hgnice0.com/#/register?invitationCode=872722224008" allow="fullscreen"></iframe>
+<canvas id="war-canvas" width="800" height="600"></canvas>
+
+<!-- ফুল-স্ক্রিন WIN ওভারলে -->
+<div id="winFullscreenOverlay">
+  <div class="win-confetti-box" id="winConfettiBox"></div>
+  <div class="win-hero-card">
+    <div class="win-hero-crown">🏆</div>
+    <div class="win-hero-title">★ WIN ★</div>
+    <div class="win-hero-meta" id="winHeroMeta">30S · #042 · BIG · #7</div>
+    <div class="win-hero-brand">SURESHOT_SHUVO</div>
+  </div>
+</div>
+
+<!-- ফোল্ডিং মিনি আইকন -->
+<div id="foldedIcon" title="Tap to open" style="transform: translate3d(14px, 84px, 0px);">
+  <div class="fold-inner">
+    <img src="https://i.ibb.co/rRCvjtZh/Shuvo.jpg" alt="OPEN">
+  </div>
+  <div class="fold-pill">OPEN</div>
+</div>
+
+<!-- স্ক্রিনশটের সেম কমপ্যাক্ট রয়্যাল উইজেট -->
+<div id="widget" style="transform: translate3d(14px, 84px, 0px);">
+  <!-- টপ ৩ডি স্কাল্পটেড ক্রাউন ও বাঁকানো ডানা (স্ক্রিনশটের মতো) -->
+  <div class="top-crown-rig">
+    <svg viewBox="0 0 300 68">
+      <defs>
+        <linearGradient id="gold3d" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fffbe0"></stop>
+          <stop offset="35%" stop-color="#ffe135"></stop>
+          <stop offset="72%" stop-color="#f59e0b"></stop>
+          <stop offset="100%" stop-color="#853d00"></stop>
+        </linearGradient>
+        <linearGradient id="goldSide" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"></stop>
+          <stop offset="45%" stop-color="#ffd000"></stop>
+          <stop offset="100%" stop-color="#9a4e00"></stop>
+        </linearGradient>
+        <linearGradient id="wingPurp" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#66ffb2"></stop>
+          <stop offset="45%" stop-color="#00a844"></stop>
+          <stop offset="100%" stop-color="#00290f"></stop>
+        </linearGradient>
+      </defs>
+      <!-- বাম পাশের স্ক্রিনশট স্টাইল বাঁকানো ডানা -->
+      <path d="M8,16 Q48,30 104,54 L94,61 Q42,46 18,32 Z" fill="url(#wingPurp)" stroke="url(#gold3d)" stroke-width="1.6"></path>
+      <path d="M18,7 Q58,24 106,49 L98,55 Q52,36 26,20 Z" fill="url(#goldSide)" stroke="#002910" stroke-width="1.1"></path>
+      <path d="M36,2 Q74,22 108,45 L100,50 Q66,30 44,14 Z" fill="url(#wingPurp)" stroke="#fff7b2" stroke-width="1.1"></path>
+      <path d="M58,12 Q84,30 110,47 L102,52 Q78,36 62,21 Z" fill="url(#gold3d)" stroke="#00290f" stroke-width="1"></path>
+      <!-- ডান পাশের স্ক্রিনশট স্টাইল বাঁকানো ডানা -->
+      <path d="M292,16 Q252,30 196,54 L206,61 Q258,46 282,32 Z" fill="url(#wingPurp)" stroke="url(#gold3d)" stroke-width="1.6"></path>
+      <path d="M282,7 Q242,24 194,49 L202,55 Q248,36 274,20 Z" fill="url(#goldSide)" stroke="#002910" stroke-width="1.1"></path>
+      <path d="M264,2 Q226,22 192,45 L200,50 Q234,30 256,14 Z" fill="url(#wingPurp)" stroke="#fff7b2" stroke-width="1.1"></path>
+      <path d="M242,12 Q216,30 190,47 L198,52 Q222,36 238,21 Z" fill="url(#gold3d)" stroke="#00290f" stroke-width="1"></path>
+      <!-- সেন্টার ৩ডি রয়্যাল ক্রাউন -->
+      <path d="M98,56 L92,17 L119,36 L150,5 L181,36 L208,17 L202,56 Z" fill="url(#gold3d)" stroke="#fff8c4" stroke-width="1.7"></path>
+      <path d="M119,36 L150,5 L150,52 L106,52 Z" fill="#ffffff" opacity="0.24"></path>
+      <rect x="96" y="51" width="108" height="8" rx="4" fill="url(#gold3d)" stroke="#5c2800" stroke-width="1.2"></rect>
+      <rect x="102" y="53" width="96" height="2" rx="1" fill="#ffffff" opacity="0.72"></rect>
+      <!-- মাঝের ডায়মন্ড জেম -->
+      <polygon points="150,18 159,31 150,44 141,31" fill="#00c853" stroke="#ffffff" stroke-width="1.3"></polygon>
+      <polygon points="150,22 155,31 150,40 145,31" fill="#b4ffd2" opacity="0.78"></polygon>
+      <!-- ২ পাশের জেম ও ক্রাউনের ৫টি বল -->
+      <polygon points="118,40 123,44 118,48 113,44" fill="#00e05a" stroke="#fff" stroke-width="0.9"></polygon>
+      <polygon points="182,40 187,44 182,48 177,44" fill="#00e05a" stroke="#fff" stroke-width="0.9"></polygon>
+      <circle cx="92" cy="15" r="3.4" fill="url(#goldSide)" stroke="#ffffff" stroke-width="0.8"></circle>
+      <circle cx="150" cy="4" r="4.2" fill="url(#goldSide)" stroke="#ffffff" stroke-width="0.9"></circle>
+      <circle cx="208" cy="15" r="3.4" fill="url(#goldSide)" stroke="#ffffff" stroke-width="0.8"></circle>
+    </svg>
+  </div>
+
+  <!-- গোল্ডেন / সবুজ ফ্রেম -->
+  <div class="gold-chassis is-login-chassis" id="goldChassis">
+    <div class="card is-login-mode" id="dragHandle">
+      <div class="card-gloss-clip"></div>
+
+      <!-- দুই পাশে লেজার লাইট + ঘূর্ণায়মান ∞ চরকা/শনি মেডালিয়ন -->
+      <div class="side-laser side-laser-l"></div>
+      <div class="side-laser side-laser-r"></div>
+      <div class="side-inf side-inf-l"><span class="inf-glyph">∞</span></div>
+      <div class="side-inf side-inf-r"><span class="inf-glyph">∞</span></div>
+
+      <!-- টপ ৩টি পিল -->
+      <div class="top-pills-row">
+        <div class="hud-pill" id="apiSyncPill" title="Tap for ±1S sync">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffe600" stroke-width="2.6">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="19.5" r="1.8" fill="#ffe600" stroke="none"></circle>
+          </svg>
+          <span>SYS: <span class="live-green" id="sysLiveTxt">LIVE</span></span>
+        </div>
+        <button type="button" class="hud-pill mkt-toggle" id="mktToggleBtn" title="Tap to switch 30S / 1M">
+          <svg viewBox="0 0 24 24" fill="#ffd700"><path d="M6 2h12v4c0 3.31-2.69 6-6 6s-6-2.69-6-6V2zm5 12h2v4h4v2H7v-2h4v-4z"></path></svg>
+          <span id="mktLabelTxt">30S WINGO</span>
+        </button>
+        <div class="hud-pill time-pill-top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3">
+            <circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <span id="timerSmallPill" style="color:#ffffff;">D:29</span>
+        </div>
+      </div>
+
+      <!-- হাই-লেভেল সবুজ লগইন প্যানেল + উড়ন্ত চাইনিজ হ্যাকার এনিমেশন -->
+      <div id="loginPanel" class="login-box vn-gate" style="display: block;">
+        <canvas id="loginHackerCanvas" width="227" height="208"></canvas>
+        <div class="login-content">
+          <div class="login-badge-vip">★ VIP CYBER LOGIN ★</div>
+          <div class="login-logo-mini">
+            <img src="https://i.ibb.co/rRCvjtZh/Shuvo.jpg" alt="SURESHOT_SHUVO">
+          </div>
+          <input type="password" id="pass" placeholder="PASSWORD" autocomplete="current-password" maxlength="128" autocapitalize="none" autocorrect="on" spellcheck="false" aria-describedby="attempt-info" style="padding-right: 50px;">
+          <div id="loginMsg" style="color: rgb(255, 230, 0);"></div>
+          <button class="act-unlock" id="login-btn" type="button">ACTIVATE VIP</button>
+        </div>
+      </div>
+
+      <!-- মেইন সিগন্যাল প্যানেল -->
+      <div id="mainPanel" style="display:none">
+        <div class="main-grid">
+          <div class="left-col">
+            <div class="ball-ring-stage">
+              <div class="led-segments-ring"></div>
+              <div class="ball-purple-sphere">
+                <img id="groupLogoImg" src="https://i.ibb.co/rRCvjtZh/Shuvo.jpg" alt="VIP GROUP LOGO">
+                <div class="orb-laser-radar"></div>
+                <div class="orb-laser-radar-2"></div>
+                <div class="orb-laser-beam-h"></div>
+                <div class="orb-laser-beam-v"></div>
+                <div class="orb-laser-diag-1"></div>
+                <div class="orb-laser-diag-2"></div>
+              </div>
+            </div>
+            <div id="colorShotPill" class="color-shot-pill is-green">@SHUVO_Ai</div>
+          </div>
+
+          <div class="right-col">
+            <div class="info-pill-box">
+              <span class="info-lbl">PERIOD</span>
+              <span class="period-val-gold" id="period-display">000</span>
+            </div>
+            <div class="sig-royal-box">
+              <div class="sig-laser-sweep-h"></div>
+              <div class="sig-diag-shine"></div>
+              <div id="sigLabel">BIG</div>
+            </div>
+            <div class="info-pill-box">
+              <span class="info-lbl">TIME</span>
+              <span class="time-val-cyan" id="tmr">29s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- মাঝের পিল: PREMIUM VIP MOD'z -->
+        <div class="mid-summary-strip" id="midSummaryTxt">
+          <span class="bolt-glow">⚡</span>
+          <span>PREMIUM VIP MOD'z</span>
+        </div>
+
+        <!-- বটম ৩টি বাটন -->
+        <div class="bottom-btn-row">
+          <button type="button" class="b-btn-win" id="winLogBtn">🏆 WIN (0)</button>
+          <button type="button" class="b-btn-hide" id="hideBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3" fill="#ffffff"></circle>
+            </svg>
+            <span>HIDE</span>
+          </button>
+          <button type="button" class="b-btn-bolt" id="rescanBtn" title="Refresh Signal">⚡</button>
+        </div>
+
+        <!-- রঙিন WIN চার্ট -->
+        <div id="winChartPanel">
+          <div class="win-chart-head">
+            <span id="winChartTitle">🏆 TOTAL WIN: 0</span>
+            <div class="win-chart-ctrl">
+              <a class="wc-btn tg" href="https://t.me/" target="_blank" rel="noopener">TG</a>
+              <button type="button" class="wc-btn clr" id="winClrBtn">CLR</button>
+              <button type="button" class="wc-btn" id="winCloseBtn">X</button>
+            </div>
+          </div>
+          <div class="win-chart-scroll" id="winChartList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- স্ক্রিনশটের সেম দুই-পাশে ডানাযুক্ত VIP রিবন: SURESHOT_SHUVO + লেজার লাইট এনিমেশন -->
+  <div class="bottom-ribbon-stage">
+    <svg class="bottom-ribbon-svg" viewBox="0 0 300 48" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ribGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#9a4e00"></stop>
+          <stop offset="22%" stop-color="#ffe600"></stop>
+          <stop offset="50%" stop-color="#ffffff"></stop>
+          <stop offset="78%" stop-color="#ffe600"></stop>
+          <stop offset="100%" stop-color="#9a4e00"></stop>
+        </linearGradient>
+        <linearGradient id="ribBg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#03220f"></stop>
+          <stop offset="100%" stop-color="#001207"></stop>
+        </linearGradient>
+        <linearGradient id="ribWing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00c853"></stop>
+          <stop offset="100%" stop-color="#00290f"></stop>
+        </linearGradient>
+      </defs>
+      <!-- বাম নিচের পার্পল-গোল্ড ডানা -->
+      <polygon points="4,4 36,12 24,22 10,20" fill="url(#ribWing)" stroke="url(#ribGold)" stroke-width="1.4"></polygon>
+      <polygon points="0,18 32,20 22,30 6,30" fill="url(#ribWing)" stroke="url(#ribGold)" stroke-width="1.4"></polygon>
+      <!-- ডান নিচের পার্পল-গোল্ড ডানা -->
+      <polygon points="296,4 264,12 276,22 290,20" fill="url(#ribWing)" stroke="url(#ribGold)" stroke-width="1.4"></polygon>
+      <polygon points="300,18 268,20 278,30 294,30" fill="url(#ribWing)" stroke="url(#ribGold)" stroke-width="1.4"></polygon>
+      <!-- মূল ভি-শেপ গোল্ডেন রিবন -->
+      <polygon points="24,4 276,4 294,25 150,47 6,25" fill="url(#ribGold)"></polygon>
+      <polygon points="28,7 272,7 288,24 150,43 12,24" fill="url(#ribBg)"></polygon>
+      <!-- টপ নিয়ন লেজার লাইন -->
+      <line x1="30" y1="7" x2="270" y2="7" stroke="#00f5ff" stroke-width="1.4" opacity="0.9"></line>
+    </svg>
+    <div class="bottom-ribbon-content">
+      <div class="ribbon-laser-sweep"></div>
+      <img class="ribbon-logo" src="https://i.ibb.co/rRCvjtZh/Shuvo.jpg" alt="LOGO">
+      <div class="bottom-brand-text"><span class="brand-w">SURESHOT</span><span class="brand-g">_SHUVO</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= VIP LOGIN SYSTEM (Firebase Access Control — SB_AUTH) ======================= -->
+<script>
+(function(){
+'use strict';
+// Firebase RTDB project and owner identity from the supplied login-pattern reference.
+const ACCESS_DB="https://shuvo-ai-66768-default-rtdb.firebaseio.com";
+const ACCESS_OWNER="IhmLG5RfzTMTWs3AwkNmea2wtOo1";
+const AKEY="shuvo.panel.access.v3.", NET_TIMEOUT=8000;
+const memoryStore=new Map(), netTasks=new Set(), streams=[];
+const holdDurations=[30,60,120,300,600,1200,1800];
+let ui=null, activeAuth=null, authBusy=false, authEpoch=0, watchTimer=null, checkTimer=null, holdTimer=null, checking=null;
+let keyTask=null, deviceId=null, passwordVisible=false, revealButton=null, gateObserver=null;
+let unlocked=false;
+const $=id=>document.getElementById(id);
+function sget(k){try{return localStorage.getItem(AKEY+k)??memoryStore.get(k)??null;}catch(_){return memoryStore.get(k)??null;}}
+function sput(k,v){memoryStore.set(k,v);try{localStorage.setItem(AKEY+k,v);}catch(_){}}
+function sdel(k){memoryStore.delete(k);try{localStorage.removeItem(AKEY+k);}catch(_){}}
+function textBytes(s){return new TextEncoder().encode(s);}
+function pack(b){return btoa(String.fromCharCode(...new Uint8Array(b)));}
+function unpack(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+function rand(n){return crypto.getRandomValues(new Uint8Array(n));}
+function fail(code){throw new Error(code);}
+const authMessages={
+  empty:'অ্যাডমিনের পাসওয়ার্ড লিখুন।',wrong:'পাসওয়ার্ড মেলেনি। আবার চেষ্টা করুন।',
+  disabled:'অ্যাডমিন লগইন চালু করেননি।',expired:'পাসওয়ার্ডের মেয়াদ শেষ। অ্যাডমিনের সঙ্গে যোগাযোগ করুন।',
+  revoked:'সেশন বন্ধ হয়েছে অথবা পাসওয়ার্ড বদলেছে। আবার লগইন করুন।',
+  permissions:'লগইন সার্ভার অনুমতি দেয়নি। অ্যাডমিনের সঙ্গে যোগাযোগ করুন।',
+  unsupported:'যাচাইয়ের জন্য ফাইলটি আধুনিক ব্রাউজারে বা HTTPS সাইটে খুলুন।',
+  network:'লগইন সার্ভারে সংযোগ হয়নি। ইন্টারনেটসহ ব্রাউজারে ফাইলটি খুলে আবার চেষ্টা করুন।',
+  session:'সংরক্ষিত সেশনটি আর ব্যবহার করা যাচ্ছে না। পাসওয়ার্ড দিয়ে লগইন করুন।',
+  invalid:'লগইনের তথ্য যাচাই করা যায়নি। অ্যাডমিনের সঙ্গে যোগাযোগ করুন.'
+};
+function messageFor(e){return authMessages[e&&e.message]||authMessages.network;}
+function requireCrypto(){if(!window.crypto||!crypto.subtle||!crypto.getRandomValues)fail('unsupported');}
+function checkEpoch(t){if(authEpoch!==t)fail('cancelled');}
+function ownDevice(){
+  requireCrypto();if(deviceId)return deviceId;
+  const old=sget('device');
+  if(/^dev_[a-z0-9]{5,20}_[a-f0-9]{24}$/.test(old||''))return deviceId=old;
+  deviceId='dev_'+Date.now().toString(36)+'_'+Array.from(rand(12),b=>b.toString(16).padStart(2,'0')).join('');
+  sput('device',deviceId);return deviceId;
+}
+function deviceName(){const a=navigator.userAgent;return /Android/i.test(a)?'Android':/iPhone|iPad/i.test(a)?'iOS':/Windows/i.test(a)?'Windows PC':/Mac/i.test(a)?'Mac':/Linux/i.test(a)?'Linux':'Browser';}
+async function shaHex(p){requireCrypto();return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',textBytes(p))),b=>b.toString(16).padStart(2,'0')).join('');}
+function vaultKey(){
+  if(keyTask)return keyTask;
+  keyTask=(async()=>{requireCrypto();const id=ownDevice();let secret=sget('secret'),salt=sget('salt');
+    if(!secret){secret=pack(rand(32));sput('secret',secret);}if(!salt){salt=pack(rand(16));sput('salt',salt);}
+    const k=await crypto.subtle.importKey('raw',textBytes(secret+':'+id),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:unpack(salt),iterations:120000},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  })();return keyTask;
+}
+async function writeVault(a,t){
+  try{const k=await vaultKey(),iv=rand(12),data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:textBytes(ACCESS_DB+'|'+a.id)},k,textBytes(JSON.stringify({id:a.id,hash:a.hash,at:a.at})));
+    checkEpoch(t);sput('vault',JSON.stringify({v:1,iv:pack(iv),data:pack(data)}));
+  }catch(_){if(t===authEpoch)sdel('vault');}
+}
+async function readVault(){
+  requireCrypto();try{const raw=sget('vault');if(!raw||raw.length>6000)fail('session');const v=JSON.parse(raw);if(v.v!==1)fail('session');
+    const id=ownDevice(),k=await vaultKey(),clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(v.iv),additionalData:textBytes(ACCESS_DB+'|'+id)},k,unpack(v.data));
+    const a=JSON.parse(new TextDecoder().decode(clear));if(a.id!==id||!/^[0-9a-f]{64}$/.test(a.hash)||!Number.isSafeInteger(a.at)||a.at<=0)fail('session');return a;
+  }catch(_){fail('session');}
+}
+function holdState(){try{const x=JSON.parse(sget('tries')||'{}');return{fails:Math.max(0,Number(x.fails)||0),level:Math.max(0,Number(x.level)||0),until:Math.max(0,Number(x.until)||0)};}catch(_){return{fails:0,level:0,until:0};}}
+function waitSec(){return Math.max(0,Math.ceil((holdState().until-Date.now())/1000));}
+function wrongAttempt(){const x=holdState();if(++x.fails>=5){x.until=Date.now()+1000*holdDurations[Math.min(Math.floor(x.level),holdDurations.length-1)];x.level++;x.fails=0;}sput('tries',JSON.stringify(x));}
+function updateReveal(){
+  const input=$('pass'), gate=input&&input.closest('.vn-gate');
+  if(!input||!gate){if(revealButton)revealButton.style.display='none';return;}
+  if(!revealButton){
+    revealButton=document.createElement('button');revealButton.type='button';revealButton.id='login-reveal';revealButton.setAttribute('aria-pressed','false');
+    Object.assign(revealButton.style,{position:'fixed',zIndex:'10001',width:'34px',height:'34px',padding:'7px',placeItems:'center',border:'1px solid #c4d9e8',borderRadius:'11px',background:'linear-gradient(180deg,#fff,#edf7fc)',color:'#42617c',boxShadow:'0 2px 8px rgba(30,64,100,.12)',cursor:'pointer'});
+    revealButton.addEventListener('click',()=>{passwordVisible=!passwordVisible;updateReveal();});document.body.appendChild(revealButton);
+  }
+  input.maxLength=128;input.autocomplete='current-password';input.autocapitalize='none';input.autocorrect='off';input.spellcheck=false;
+  input.setAttribute('aria-describedby','attempt-info');input.style.paddingRight='50px';input.type=passwordVisible?'text':'password';
+  revealButton.style.display='grid';const r=input.getBoundingClientRect();
+  revealButton.style.left=Math.round(r.right-43)+'px';revealButton.style.top=Math.round(r.top+(r.height-34)/2)+'px';
+  revealButton.setAttribute('aria-pressed',String(passwordVisible));revealButton.setAttribute('aria-label',passwordVisible?'পাসওয়ার্ড লুকান':'পাসওয়ার্ড দেখুন');
+  revealButton.innerHTML=passwordVisible?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.7a2 2 0 0 0 2.7 2.7M9.9 5.2A11.6 11.6 0 0 1 12 5c6 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.3C3.5 8 2 12 2 12s4 7 10 7a10 10 0 0 0 3.1-.5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+  const icon=revealButton.firstElementChild;if(icon){icon.setAttribute('width','18');icon.setAttribute('height','18');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.8');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');}
+}
+function queueReveal(){requestAnimationFrame(updateReveal);}
+if(typeof MutationObserver==='function'&&document.body){gateObserver=new MutationObserver(queueReveal);gateObserver.observe(document.body,{subtree:true,childList:true});}
+window.addEventListener('resize',queueReveal);window.addEventListener('scroll',queueReveal,true);
+function clearLoginError(){const input=$('pass');if(input){input.removeAttribute('aria-invalid');input.classList.remove('auth-invalid');}if(ui&&ui.msg)ui.msg('');}
+function showLoginError(code){const input=$('pass');if(input){input.setAttribute('aria-invalid','true');input.classList.add('auth-invalid');}if(ui&&ui.msg)ui.msg(authMessages[code]||String(code||''));}
+function setBusy(value,label){authBusy=!!value;if(ui&&ui.busy)ui.busy(authBusy?label:false);const input=$('pass'),btn=$('login-btn');if(input)input.disabled=authBusy||waitSec()>0;if(btn)btn.disabled=authBusy||waitSec()>0;if(revealButton)revealButton.disabled=authBusy;}
+function refreshGate(){const secs=waitSec();const input=$('pass'),btn=$('login-btn');if(input)input.disabled=authBusy||secs>0;if(btn)btn.disabled=authBusy||secs>0;if(revealButton)revealButton.disabled=authBusy;
+  if(ui&&ui.busy)ui.busy(authBusy?'যাচাই হচ্ছে…':secs?`${secs}s · অপেক্ষা করুন`:false);
+  if(secs&&!unlocked){if(ui&&ui.msg)ui.msg(`৫ বার ভুল পাসওয়ার্ড। ${secs} সেকেন্ড পরে চেষ্টা করুন।`);if(!holdTimer)holdTimer=setInterval(()=>{if(!waitSec()){clearInterval(holdTimer);holdTimer=null;clearLoginError();}refreshGate();},500);}
+}
+const dbURL=path=>ACCESS_DB+'/'+path+'.json';
+async function dbRequest(path,method='GET',body,headers={}){
+  const ctrl=new AbortController();netTasks.add(ctrl);const timer=setTimeout(()=>ctrl.abort(),NET_TIMEOUT);
+  try{const opts={method,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal,headers:{...headers}};
+    if(body!==undefined){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body);}
+    const r=await fetch(dbURL(path),opts);if(!r.ok)fail([401,403].includes(r.status)?'permissions':'network');
+    const txt=await r.text();return{value:txt?JSON.parse(txt):null,etag:r.headers.get('ETag')};
+  }finally{clearTimeout(timer);netTasks.delete(ctrl);}
+}
+const getValue=async path=>(await dbRequest(path)).value;
+function validExpiry(v){if(v===null)return null;if(typeof v!=='number'||!Number.isSafeInteger(v)||v<0)fail('invalid');if(Date.now()>=v)fail('expired');return v;}
+function ownedSession(v,id,at){return!!v&&v.deviceId===id&&v.ownerUid===ACCESS_OWNER&&Number.isSafeInteger(v.activatedAt)&&v.activatedAt>0&&(at==null||v.activatedAt===at);}
+async function validateOnline(a){const [h,e,s]=await Promise.all([getValue('passwordHash'),getValue('passwordExpiry'),getValue('sessions/'+a.id)]);if(!h||h!==a.hash||!ownedSession(s,a.id,a.at))fail('revoked');return validExpiry(e);}
+function stopWatches(){while(streams.length)streams.pop().close();clearInterval(watchTimer);clearInterval(checkTimer);watchTimer=checkTimer=null;checking=null;}
+function endAccess(msg='',forget=true,focus=true){++authEpoch;activeAuth=null;unlocked=false;authBusy=false;stopWatches();for(const c of netTasks)c.abort();if(forget)sdel('vault');passwordVisible=false;updateReveal();if(ui&&ui.lock)ui.lock();if(msg)showLoginError(msg);refreshGate();if(focus){const input=$('pass');if(input)input.focus({preventScroll:true});}}
+async function recheck(){const a=activeAuth;if(!a||checking===a)return;checking=a;try{const exp=await validateOnline(a);if(activeAuth===a)a.exp=exp;}catch(e){if(activeAuth===a)endAccess(e.message,true);}finally{if(checking===a)checking=null;}}
+function watchAccess(a){stopWatches();if(typeof EventSource==='function')for(const field of ['passwordHash','passwordExpiry','sessions/'+a.id]){
+  try{const es=new EventSource(dbURL(field));streams.push(es);const event=e=>{if(activeAuth!==a)return;try{const d=JSON.parse(e.data);if(e.type==='patch'||d.path!=='/'){void recheck();return;}
+    if(field==='passwordHash'){if(d.data!==a.hash)fail('revoked');}else if(field==='passwordExpiry')a.exp=validExpiry(d.data);else if(!ownedSession(d.data,a.id,a.at))fail('revoked');
+  }catch(err){endAccess(authMessages[err.message]||authMessages.network,true);}};es.addEventListener('put',event);es.addEventListener('patch',event);
+  for(const type of ['cancel','auth_revoked'])es.addEventListener(type,()=>{if(activeAuth===a)endAccess(authMessages.permissions,true);});es.onerror=()=>{es.close();if(activeAuth===a)void recheck();};
+  }catch(_){}}
+  watchTimer=setInterval(()=>{if(activeAuth===a&&a.exp!==null&&Date.now()>=a.exp)endAccess(authMessages.expired,true);},500);
+  checkTimer=setInterval(()=>{if(activeAuth===a)void recheck();},15000);
+}
+async function verifyAccess(raw,restoring=false){
+  if(unlocked||authBusy)return false;if(waitSec()){refreshGate();return false;}
+  const code=restoring?'':String(raw??'');if(!restoring&&!code.trim()){showLoginError('empty');const input=$('pass');if(input)input.focus();return false;}
+  const t=++authEpoch;authBusy=true;clearLoginError();setBusy(true,'যাচাই হচ্ছে…');
+  try{requireCrypto();let a;
+    if(restoring){a=await readVault();checkEpoch(t);}
+    else{const [h,e,typed]=await Promise.all([getValue('passwordHash'),getValue('passwordExpiry'),shaHex(code)]);checkEpoch(t);
+      if(h===null||h==='')fail('disabled');if(typeof h!=='string'||!/^[0-9a-f]{64}$/.test(h))fail('invalid');if(typed!==h){wrongAttempt();fail('wrong');}validExpiry(e);
+      const id=ownDevice(),ack=(await dbRequest('sessions/'+id,'PUT',{deviceId:id,deviceName:deviceName(),ownerUid:ACCESS_OWNER,activatedAt:{'.sv':'timestamp'}})).value;
+      checkEpoch(t);const session=ownedSession(ack,id)?ack:await getValue('sessions/'+id);checkEpoch(t);if(!ownedSession(session,id))fail('revoked');a={id,hash:typed,at:session.activatedAt};
+    }
+    a.exp=await validateOnline(a);checkEpoch(t);if(!restoring){await writeVault(a,t);checkEpoch(t);}validExpiry(a.exp);
+    sdel('tries');activeAuth=a;unlocked=true;passwordVisible=false;updateReveal();clearLoginError();if(ui&&ui.unlock)ui.unlock();watchAccess(a);return true;
+  }catch(e){if(t!==authEpoch)return false;if(restoring&&['revoked','expired','session','invalid','disabled'].includes(e.message))sdel('vault');
+    showLoginError(e.message==='wrong'?'wrong':e.message);return false;
+  }finally{if(t===authEpoch){authBusy=false;refreshGate();}}
+}
+async function logout(){const a=activeAuth;endAccess('',true,true);const t=authEpoch;if(!a)return;
+  try{const path='sessions/'+a.id,r=await dbRequest(path,'GET',undefined,{'X-Firebase-ETag':'true'});if(t===authEpoch&&r.etag&&ownedSession(r.value,a.id,a.at))await dbRequest(path,'DELETE',undefined,{'If-Match':r.etag});}catch(_){}
+}
+function initAccess(){refreshGate();updateReveal();if(sget('vault')&&!waitSec())void verifyAccess('',true);else if(ui&&ui.lock)ui.lock();}
+window.SB_AUTH={
+  bind(handlers){ui=handlers||null;if(ui){ui.msg&&ui.msg('');ui.lock&&ui.lock();initAccess();}return()=>{if(ui===handlers)ui=null;};},
+  login:async(code)=>verifyAccess(code,false),logout, isLoggedIn:()=>unlocked
+};
+window.addEventListener('storage',e=>{if(e.key===null)memoryStore.clear();else if(e.key.startsWith(AKEY)){const name=e.key.slice(AKEY.length);if(e.newValue===null)memoryStore.delete(name);else memoryStore.set(name,e.newValue);}
+  if((activeAuth||authBusy)&&((e.key===AKEY+'vault'&&!e.newValue)||e.key===null))endAccess('এই ব্রাউজারের সেশন বন্ধ হয়েছে।',false);if(e.key===AKEY+'tries')refreshGate();});
+window.addEventListener('offline',()=>{if(activeAuth||authBusy)endAccess('network',false,false);});
+window.addEventListener('online',()=>{if(!unlocked&&sget('vault')&&!waitSec())void verifyAccess('',true);});
+document.addEventListener('visibilitychange',()=>{if(activeAuth&&!document.hidden){if(activeAuth.exp!==null&&Date.now()>=activeAuth.exp)endAccess(authMessages.expired,true);else void recheck();}});
+window.addEventListener('pagehide',()=>{if(activeAuth)endAccess('',false,false);});
+window.addEventListener('pageshow',e=>{if(e.persisted)initAccess();});
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  const WIN_CHART_PALETTE = [
+    { bg: "rgba(0, 72, 38, 0.94)", bd: "#00ff88", tag: "#00ff88" },
+    { bg: "rgba(0, 80, 40, 0.94)", bd: "#00e05a", tag: "#b4ffd2" },
+    { bg: "rgba(6, 56, 92, 0.94)", bd: "#38bdf8", tag: "#7dd3fc" },
+    { bg: "rgba(84, 52, 0, 0.94)", bd: "#ffd700", tag: "#fde047" },
+    { bg: "rgba(0, 72, 36, 0.94)", bd: "#00e05a", tag: "#80ffb5" },
+    { bg: "rgba(6, 68, 66, 0.94)", bd: "#2dd4bf", tag: "#5eead4" },
+    { bg: "rgba(44, 72, 4, 0.94)", bd: "#a3e635", tag: "#bef264" },
+    { bg: "rgba(86, 30, 4, 0.94)", bd: "#fb923c", tag: "#fdba74" },
+    { bg: "rgba(6, 70, 40, 0.94)", bd: "#818cf8", tag: "#a5b4fc" },
+    { bg: "rgba(78, 12, 18, 0.94)", bd: "#fb7185", tag: "#fda4af" }
+  ];
+
+  const widget = document.getElementById('widget');
+  const foldedIcon = document.getElementById('foldedIcon');
+  const dragHandle = document.getElementById('dragHandle');
+  const goldChassis = document.getElementById('goldChassis');
+  const loginPanelEl = document.getElementById('loginPanel');
+  const mainPanelEl = document.getElementById('mainPanel');
+  let isPanelUnlocked = false;
+
+  /* ==================== লগইন পেজ চাইনিজ হ্যাকার উড়ন্ত এনিমেশন ==================== */
+  let loginHackerActive = true, hackerRAF = null;
+  const loginHackerCtl = (function initLoginHackerRain() {
+    const hCanvas = document.getElementById('loginHackerCanvas');
+    const hCtx = hCanvas.getContext('2d');
+    const chars = '龍虎豹風雲雷電神魔鬼妖殺破狼天玄秘術數據解碼系統入侵零壹貳參肆伍陸柒捌玖';
+    const items = [];
+    function fitLoginCanvas() {
+      const box = document.getElementById('loginPanel');
+      if (!box) return;
+      hCanvas.width = Math.max(220, box.clientWidth || 236);
+      hCanvas.height = Math.max(180, box.clientHeight || 195);
+    }
+    fitLoginCanvas();
+    window.addEventListener('resize', fitLoginCanvas);
+
+    for (let i = 0; i < 38; i++) {
+      items.push({
+        x: Math.random() * 240,
+        y: Math.random() * 200,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: -(0.55 + Math.random() * 1.15),
+        size: 10 + Math.floor(Math.random() * 5),
+        ch: chars[Math.floor(Math.random() * chars.length)],
+        col: i % 5 === 0 ? '#00f5ff' : (i % 2 === 0 ? '#ffffff' : '#99ffcc'),
+        alpha: 0.45 + Math.random() * 0.55
+      });
+    }
+
+    function drawHacker() {
+      if (!loginHackerActive) { hackerRAF = null; return; }
+      hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+      items.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (Math.random() < 0.06) p.ch = chars[Math.floor(Math.random() * chars.length)];
+        if (p.y < -12) { p.y = hCanvas.height + 12; p.x = Math.random() * hCanvas.width; }
+        if (p.x < -10) p.x = hCanvas.width + 6;
+        if (p.x > hCanvas.width + 10) p.x = -6;
+        hCtx.font = `bold ${p.size}px monospace`;
+        hCtx.globalAlpha = p.alpha;
+        hCtx.shadowBlur = 8;
+        hCtx.shadowColor = p.col;
+        hCtx.fillStyle = p.col;
+        hCtx.fillText(p.ch, p.x, p.y);
+      });
+      hCtx.globalAlpha = 1;
+      hCtx.shadowBlur = 0;
+      requestAnimationFrame(drawHacker);
+    }
+    drawHacker();
+    return {
+      stop() { loginHackerActive = false; if (hackerRAF) { cancelAnimationFrame(hackerRAF); hackerRAF = null; } },
+      start() { loginHackerActive = true; if (!hackerRAF) hackerRAF = requestAnimationFrame(drawHacker); }
+    };
+  })();
+  function stopLoginHacker() { loginHackerCtl.stop(); }
+  function startLoginHacker() { loginHackerCtl.start(); }
+
+  let posX = Math.max(10, Math.min(window.innerWidth - 266, 14));
+  let posY = 84;
+  let lastRevealSync = 0;
+  function updatePosition(x, y) {
+    posX = Math.max(6, Math.min(window.innerWidth - 70, x));
+    posY = Math.max(6, Math.min(window.innerHeight - 70, y));
+    widget.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
+    foldedIcon.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
+    const nowMs = Date.now();
+    if (!isPanelUnlocked && nowMs - lastRevealSync > 120) { lastRevealSync = nowMs; window.dispatchEvent(new Event('resize')); }
+  }
+  updatePosition(posX, posY);
+
+  function makeDraggable(targetEl, handleEl, onTapCallback) {
+    let isDragging = false, hasMoved = false, startX = 0, startY = 0, initialX = 0, initialY = 0;
+    handleEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, input, a, #apiSyncPill')) return;
+      isDragging = true; hasMoved = false; startX = e.clientX; startY = e.clientY; initialX = posX; initialY = posY;
+      try { handleEl.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    handleEl.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) { hasMoved = true; updatePosition(initialX + dx, initialY + dy); }
+    });
+    handleEl.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      try { handleEl.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (!hasMoved && typeof onTapCallback === 'function') onTapCallback();
+    });
+  }
+  makeDraggable(widget, dragHandle, null);
+  makeDraggable(foldedIcon, foldedIcon, toggleWidget);
+
+  function toggleWidget() {
+    const hiding = widget.style.display !== 'none';
+    if (hiding) { widget.style.display = 'none'; foldedIcon.style.display = 'flex'; }
+    else { foldedIcon.style.display = 'none'; widget.style.display = 'block'; }
+    if (!isPanelUnlocked) {
+      loginPanelEl.classList.toggle('vn-gate', !hiding);
+      if (!hiding) setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 40);
+      else { const rb = document.getElementById('login-reveal'); if (rb) rb.style.display = 'none'; }
+    }
+  }
+  document.getElementById('hideBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleWidget(); });
+
+  /* ==================== VIP লগইন সিস্টেম (SB_AUTH — Firebase Access Control) ==================== */
+  const LOGIN_BTN_LABEL = 'ACTIVATE VIP';
+  const loginMsgEl = document.getElementById('loginMsg');
+  const loginBtnEl = document.getElementById('login-btn');
+
+  function applyUnlockUI() {
+    loginMsgEl.style.color = "#00ff88"; loginMsgEl.textContent = "VIP ACCESS GRANTED!";
+    setTimeout(() => {
+      stopLoginHacker();
+      loginPanelEl.classList.remove('vn-gate');
+      dragHandle.classList.remove('is-login-mode');
+      goldChassis.classList.remove('is-login-chassis');
+      loginPanelEl.style.display = 'none';
+      mainPanelEl.style.display = 'block';
+      const rb = document.getElementById('login-reveal'); if (rb) rb.style.display = 'none';
+      if (!engineStarted) { engineStarted = true; startDualMarketEngine(); }
+    }, 220);
+  }
+
+  function applyLockUI() {
+    isPanelUnlocked = false;
+    dragHandle.classList.add('is-login-mode');
+    goldChassis.classList.add('is-login-chassis');
+    mainPanelEl.style.display = 'none';
+    loginPanelEl.style.display = 'block';
+    loginPanelEl.classList.add('vn-gate');
+    loginMsgEl.style.color = "#ffe600";
+    startLoginHacker();
+    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 60);
+  }
+
+  let engineStarted = false;
+  if (window.SB_AUTH) {
+    window.SB_AUTH.bind({
+      unlock: () => { if (!isPanelUnlocked) { isPanelUnlocked = true; applyUnlockUI(); } },
+      lock: () => { applyLockUI(); },
+      msg: (txt) => { loginMsgEl.textContent = txt || ''; },
+      busy: (label) => {
+        if (label) { loginBtnEl.textContent = label; loginBtnEl.disabled = true; }
+        else { loginBtnEl.textContent = LOGIN_BTN_LABEL; loginBtnEl.disabled = false; }
+      }
+    });
+  } else {
+    loginMsgEl.style.color = "#ffe600"; loginMsgEl.textContent = "LOGIN SYSTEM NOT LOADED!";
+  }
+
+  async function doLogin() {
+    if (!window.SB_AUTH) { alert('LOGIN SYSTEM NOT LOADED. CHECK INTERNET.'); return; }
+    const ok = await window.SB_AUTH.login(document.getElementById('pass').value);
+    if (ok) document.getElementById('pass').value = '';
+  }
+  loginBtnEl.addEventListener('click', (e) => { e.stopPropagation(); doLogin(); });
+  document.getElementById('pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+
+  const MARKET_CFG = {
+    '30S': { sec: 30, label: '30S WINGO', prefix: '10005', apis: ['https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json', 'https://draw.ar-lottery02.com/WinGo/WinGo_30S/GetNoaverageEmerdList.json'] },
+    '1M': { sec: 60, label: '1M WINGO', prefix: '10001', apis: ['https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json', 'https://draw.ar-lottery02.com/WinGo/WinGo_1M/GetNoaverageEmerdList.json'] }
+  };
+
+  let currentMarket = '30S', serverOffsetMs = 0, serverOffsetLocked = false, userNudgeSec = 0;
+  const marketState = {
+    '30S': { history: [], anchorIssue: null, anchorIdx: null, pending: new Map(), activeId: '', lastPeriodIdx: null, lastPreWinId: '', askedIdx: -1, early: false },
+    '1M': { history: [], anchorIssue: null, anchorIdx: null, pending: new Map(), activeId: '', lastPeriodIdx: null, lastPreWinId: '', askedIdx: -1, early: false }
+  };
+
+  let winRecords = [];
+  try { const saved = JSON.parse(localStorage.getItem('shanto_royal_wins') || '[]'); if (Array.isArray(saved)) winRecords = saved; } catch (e) {}
+  let isWinChartOpen = false;
+  function colorOfDigit(n) { return n % 2 === 1 ? 'GREEN' : 'RED'; }
+  function sizeOfDigit(n) { return n >= 5 ? 'BIG' : 'SMALL'; }
+
+  function renderWinChart() {
+    const btn = document.getElementById('winLogBtn');
+    btn.textContent = isWinChartOpen ? `🏆 WIN (${winRecords.length}) ▲` : `🏆 WIN (${winRecords.length})`;
+    document.getElementById('winChartTitle').textContent = `🏆 TOTAL WIN: ${winRecords.length}`;
+    const listEl = document.getElementById('winChartList');
+    if (!winRecords.length) {
+      listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:8px;padding:8px;">NO VERIFIED WINS YET</div>`;
+      return;
+    }
+    listEl.innerHTML = winRecords.slice(0, 60).map((item, idx) => {
+      const c = WIN_CHART_PALETTE[idx % WIN_CHART_PALETTE.length];
+      return `<div class="win-chart-row" style="background:${c.bg};border-color:${c.bd};">
+        <span style="color:${c.tag};font-weight:900;">#${idx + 1}</span>
+        <span style="color:#ffffff;">[${item.market}] ·${String(item.issue).slice(-3)}</span>
+        <span style="color:#e2e8f0;">${item.predSize}·#${item.actualNum}</span>
+        <span class="wc-tag" style="background:${c.tag};">${item.jackpot ? 'JACKPOT' : 'WIN ✓'}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function setWinChartOpen(open) {
+    isWinChartOpen = open;
+    widget.classList.toggle('win-expanded', open);
+    document.getElementById('winChartPanel').classList.toggle('open', open);
+    document.getElementById('winLogBtn').classList.toggle('active', open);
+    renderWinChart();
+  }
+  document.getElementById('winLogBtn').addEventListener('click', (e) => { e.stopPropagation(); setWinChartOpen(!isWinChartOpen); });
+  document.getElementById('winCloseBtn').addEventListener('click', (e) => { e.stopPropagation(); setWinChartOpen(false); });
+  document.getElementById('winClrBtn').addEventListener('click', (e) => {
+    e.stopPropagation(); winRecords = [];
+    try { localStorage.removeItem('shanto_royal_wins'); } catch (err) {}
+    renderWinChart();
+  });
+
+  const shownWinPopups = new Set();
+  /* উইন ইফেক্ট: ফোন সাউন্ড + ভাইব্রেশন (শুধু প্রফিট/উইনে — লসে কোনো ইফেক্ট নয়) */
+  function playWinFx() {
+    try { if (navigator.vibrate) navigator.vibrate([200, 90, 200, 90, 360]); } catch (e) {}
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window._winAc) window._winAc = new AC();
+      const ac = window._winAc;
+      if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+      [1046.5, 1318.51, 1567.98].forEach((f, i) => {
+        const t0 = ac.currentTime + i * 0.12;
+        const osc = ac.createOscillator(), gain = ac.createGain();
+        osc.type = 'triangle'; osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.4);
+        osc.connect(gain); gain.connect(ac.destination);
+        osc.start(t0); osc.stop(t0 + 0.45);
+      });
+    } catch (e) {}
+  }
+
+  function showWinOverlay(market, issue, predSize, num, extraTxt) {
+    const key = market + '_' + issue;
+    if (shownWinPopups.has(key)) return;
+    shownWinPopups.add(key);
+    const overlay = document.getElementById('winFullscreenOverlay');
+    const confettiBox = document.getElementById('winConfettiBox');
+    document.getElementById('winHeroMeta').textContent = `${market} · #${String(issue).slice(-3)} · ${predSize} · #${num}${extraTxt ? ' (' + extraTxt + ')' : ''}`;
+    confettiBox.innerHTML = '';
+    const colors = ['#00ff66', '#ffd700', '#00e5ff', '#00e05a', '#ffffff'];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement('div');
+      el.className = 'win-confetti';
+      el.style.left = `${Math.random() * 100}%`;
+      el.style.background = colors[i % colors.length];
+      el.style.animationDelay = `${Math.random() * 0.2}s`;
+      el.style.animationDuration = `${0.8 + Math.random() * 0.45}s`;
+      confettiBox.appendChild(el);
+    }
+    overlay.classList.add('show');
+    playWinFx();
+    clearTimeout(window._fsWinTimer);
+    window._fsWinTimer = setTimeout(() => { overlay.classList.remove('show'); }, 1150);
+  }
+
+  /* ==================== BIG/SMALL লজিক — প্রথম ফাইল (Personal server.html) থেকে, নাম্বার বাদ ====================
+     DRAGON PULSE   : শেষ ৩টা রেজাল্ট একই হলে সেটাই ফলো করে
+     NEURAL REVERSE : না হলে শেষ রেজাল্টের উল্টোটা দেয়
+     nums[0] = সবচেয়ে নতুন রেজাল্ট */
+  function predictBigSmall(nums) {
+    const last = nums.slice(0, 3).map(sizeOfDigit);
+    if (!last.length) return null; /* কোনো রেজাল্ট না এলে বানানো সিগন্যাল দেবে না */
+    if (last.length === 3 && last[0] === last[1] && last[1] === last[2]) return last[0];
+    return last[0] === 'BIG' ? 'SMALL' : 'BIG';
+  }
+
+  /* শুধু @SHUVO_Ai পিলের লাল/সবুজ রঙের হিসাব (আগের মতোই) — BIG/SMALL সিগন্যালে এর কোনো ভূমিকা নেই */
+  const WinGoQuantumMasterEngine = {
+    markovOrder(seq, order, altFallback) {
+      if (seq.length < order + 2) return seq[0] || altFallback;
+      const key = seq.slice(0, order).reverse().join('|');
+      let c0 = 0, c1 = 0;
+      const targetA = (seq[0] === 'BIG' || seq[0] === 'SMALL') ? 'BIG' : 'GREEN';
+      const targetB = targetA === 'BIG' ? 'SMALL' : 'RED';
+      for (let i = order; i < seq.length; i++) {
+        if (seq.slice(i - order + 1, i + 1).reverse().join('|') === key) {
+          const w = 1 + (seq.length - i) * 0.08;
+          if (seq[i - order] === targetA) c0 += w; else c1 += w;
+        }
+      }
+      if (Math.abs(c0 - c1) < 0.01) return altFallback ? (seq[0] === targetA ? targetB : targetA) : seq[0];
+      return c0 >= c1 ? targetA : targetB;
+    },
+    ngramSeq(seq, maxLen) {
+      const targetA = (seq[0] === 'BIG' || seq[0] === 'SMALL') ? 'BIG' : 'GREEN';
+      const targetB = targetA === 'BIG' ? 'SMALL' : 'RED';
+      const ch = seq.slice().reverse(), n = ch.length;
+      for (let len = Math.min(maxLen, n - 2); len >= 2; len--) {
+        const tail = ch.slice(n - len).join('|');
+        let aw = 0, bw = 0;
+        for (let i = 0; i <= n - len - 1; i++) {
+          if (ch.slice(i, i + len).join('|') === tail) {
+            const w = (i + 1) * len;
+            if (ch[i + len] === targetA) aw += w; else bw += w;
+          }
+        }
+        if (aw !== bw) return aw > bw ? targetA : targetB;
+      }
+      return seq[0] === targetA ? targetB : targetA;
+    },
+    streakDetector(seq, limit, follow) {
+      const a = (seq[0] === 'BIG' || seq[0] === 'SMALL') ? 'BIG' : 'GREEN';
+      const b = a === 'BIG' ? 'SMALL' : 'RED';
+      let run = 1;
+      for (let i = 1; i < seq.length && seq[i] === seq[0]; i++) run++;
+      if (run >= limit) return follow ? seq[0] : (seq[0] === a ? b : a);
+      return follow ? (seq[0] === a ? b : a) : seq[0];
+    },
+    zigzagPattern(seq) {
+      const a = (seq[0] === 'BIG' || seq[0] === 'SMALL') ? 'BIG' : 'GREEN';
+      const b = a === 'BIG' ? 'SMALL' : 'RED';
+      if (seq.length >= 4 && seq[0] !== seq[1] && seq[1] !== seq[2] && seq[2] !== seq[3]) return seq[0] === a ? b : a;
+      return seq[0];
+    },
+    windowBalance(seq, len, invert) {
+      const a = (seq[0] === 'BIG' || seq[0] === 'SMALL') ? 'BIG' : 'GREEN';
+      const b = a === 'BIG' ? 'SMALL' : 'RED';
+      const sl = seq.slice(0, Math.min(len, seq.length));
+      const majority = sl.filter(x => x === a).length >= sl.length / 2 ? a : b;
+      return invert ? (majority === a ? b : a) : majority;
+    },
+    predictColor(historyNums) {
+      const nums = historyNums.length >= 12 ? historyNums : [9, 5, 3, 4, 7, 2, 8, 1, 6, 4, 7, 3, 9, 1, 8, 2];
+      const colors = nums.map(colorOfDigit);
+      const btSteps = Math.min(18, Math.max(0, nums.length - 8));
+      const colorModels = [
+        (n, c) => this.markovOrder(c, 1, false), (n, c) => this.markovOrder(c, 2, true),
+        (n, c) => this.ngramSeq(c, 7), (n, c) => this.streakDetector(c, 2, false),
+        (n, c) => this.zigzagPattern(c), (n, c) => this.windowBalance(c, 5, true),
+        (n, c) => ((9 - (n[0] ?? 0)) % 2 === 1 ? 'GREEN' : 'RED')
+      ];
+      let greenScore = 0, redScore = 0;
+      colorModels.forEach(fn => {
+        let hits = 0, totalW = 0;
+        for (let k = 0; k < btSteps; k++) {
+          const d = Math.exp(-0.08 * k); totalW += d;
+          if (fn(nums.slice(k + 1), colors.slice(k + 1)) === colors[k]) hits += d;
+        }
+        const hw = Math.exp(2.8 * ((totalW > 0 ? hits / totalW : 0.5) - 0.5));
+        if (fn(nums, colors) === 'GREEN') greenScore += hw; else redScore += hw;
+      });
+
+      return greenScore >= redScore ? 'GREEN' : 'RED';
+    }
+  };
+
+  function getTimerState(market) {
+    const cfg = MARKET_CFG[market];
+    const nowSec = Math.floor((Date.now() + serverOffsetMs) / 1000) + userNudgeSec;
+    const mod = ((nowSec % cfg.sec) + cfg.sec) % cfg.sec;
+    return { periodIndex: Math.floor(nowSec / cfg.sec), remaining: (cfg.sec - 1) - mod, nowSec };
+  }
+
+  function computePeriodId(market, timerState) {
+    const st = marketState[market];
+    if (st.anchorIssue !== null && st.anchorIdx !== null) {
+      try { return (st.anchorIssue + 1n + BigInt(Math.max(0, timerState.periodIndex - st.anchorIdx))).toString(); } catch (e) {}
+    }
+    const cfg = MARKET_CFG[market];
+    const now = new Date(timerState.nowSec * 1000);
+    const idx = Math.floor((now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds()) / cfg.sec) + 1;
+    return `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(now.getUTCDate()).padStart(2, '0')}${cfg.prefix}${String(idx).padStart(4, '0')}`;
+  }
+
+  /* স্ক্রিনে যে সিগন্যাল দেখানো হয় (pred.size) — WIN যাচাইও ঠিক সেটা দিয়েই হবে */
+  function verifyMarketWins(market) {
+    const st = marketState[market];
+    if (!st.history.length) return;
+    const apiMap = new Map(st.history.map(r => [r.issue, r.num]));
+    st.pending.forEach((pred, issue) => {
+      if (!apiMap.has(issue)) return;
+      const actualNum = apiMap.get(issue);
+      const isWin = sizeOfDigit(actualNum) === pred.size; /* Loss হলে কিছুই দেখাবে না */
+      st.pending.delete(issue);
+      if (isWin) {
+        if (!winRecords.some(w => w.market === market && w.issue === issue)) {
+          winRecords.unshift({ market, issue, predSize: pred.size, predColor: pred.color, actualNum, jackpot: false });
+          if (winRecords.length > 120) winRecords.pop();
+          try { localStorage.setItem('shanto_royal_wins', JSON.stringify(winRecords)); } catch (e) {}
+          renderWinChart();
+        }
+        if (market === currentMarket) showWinOverlay(market, issue, pred.size, actualNum, sizeOfDigit(actualNum));
+      }
+    });
+  }
+
+  function renderSignalUI(market, periodId) {
+    if (market !== currentMarket) return;
+    const st = marketState[market], nums = st.history.map(r => r.num);
+    /* প্রথম ফাইলের BigInt(p) + 1n এর মতো: সিগন্যালটা শেষ রেজাল্টের ঠিক পরের পিরিয়ডের, WIN যাচাইও সেই পিরিয়ডেই */
+    const targetId = nums.length ? (BigInt(st.history[0].issue) + 1n).toString() : '';
+    let pred = st.pending.get(targetId);
+    if (!pred) {
+      pred = { size: predictBigSmall(nums), color: WinGoQuantumMasterEngine.predictColor(nums) };
+      if (targetId) st.pending.set(targetId, pred);
+      if (st.pending.size > 14) st.pending.delete(st.pending.keys().next().value);
+    }
+    /* ৩-ডিজিটের পিরিয়ড নাম্বার */
+    document.getElementById('period-display').textContent = String(((parseInt(String(periodId).slice(-3), 10) || 0) - 1 + 1000) % 1000).padStart(3, '0'); /* সবসময় ১ পিরিয়ড কম */
+    const sigEl = document.getElementById('sigLabel');
+    sigEl.textContent = pred.size || '--';
+    sigEl.classList.toggle('is-small', pred.size === 'SMALL');
+    const pill = document.getElementById('colorShotPill');
+    pill.textContent = '@SHUVO_Ai';
+    pill.className = `color-shot-pill ${pred.color === 'RED' ? 'is-red' : 'is-green'}`;
+  }
+
+  async function fetchMarketApi(market, forceRender = false) {
+    const cfg = MARKET_CFG[market], st = marketState[market], liveEl = document.getElementById('sysLiveTxt');
+    for (const baseUrl of cfg.apis) {
+      try {
+        const askedIdx = getTimerState(market).periodIndex;
+        const res = await fetch(`${baseUrl}?pageNo=1&pageSize=30&typeId=${market === '30S' ? 30 : 1}&ts=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (!serverOffsetLocked) {
+          const sv = Number(data?.serviceTime);
+          if (Number.isFinite(sv) && sv > 1600000000000 && Math.abs(sv - Date.now()) <= 4000) serverOffsetMs = sv - Date.now();
+          serverOffsetLocked = true;
+        }
+        const rawList = data?.data?.list || data?.list || [];
+        if (Array.isArray(rawList) && rawList.length > 0 && rawList[0]?.issueNumber) {
+          const rows = rawList.slice().sort((a, b) => BigInt(b.issueNumber) > BigInt(a.issueNumber) ? 1 : -1)
+            .map(it => ({ issue: String(it.issueNumber), num: Math.max(0, Math.min(9, parseInt(it.number, 10) || 0)) }));
+          const timerSt = getTimerState(market), latestBig = BigInt(rows[0].issue);
+          const isNew = st.anchorIssue === null || latestBig > st.anchorIssue;
+          if (isNew || latestBig === st.anchorIssue) st.history = rows; /* স্লো নেটে দেরিতে আসা পুরনো রেসপন্স বাদ */
+          if (isNew) {
+            /* ফোনের ঘড়ি একটু স্লো হলে রেজাল্ট টাইমার ঘোরার আগেই চলে আসে — তখন পিরিয়ড নাম্বার সামনের ঘরেরটা (আগেও টাইমার ঘুরলে এটাই দেখাতো)।
+               একই টাইমার-পিরিয়ডে আগে পুরনো উত্তর পাওয়া গেলে তবেই এটা নিশ্চিত বলা যায়, নইলে (স্লো নেট / ফোন লকের পর) আগের অবস্থাই থাকে */
+            if (st.askedIdx === timerSt.periodIndex) st.early = timerSt.remaining < cfg.sec / 2;
+            st.anchorIssue = latestBig; st.anchorIdx = timerSt.periodIndex;
+            st.activeId = computePeriodId(market, st.early ? { ...timerSt, periodIndex: timerSt.periodIndex + 1 } : timerSt);
+          }
+          st.askedIdx = Math.max(st.askedIdx, askedIdx);
+          verifyMarketWins(market);
+          if (market === currentMarket) { liveEl.textContent = userNudgeSec === 0 ? 'LIVE' : `${userNudgeSec > 0 ? '+' : ''}${userNudgeSec}S`; liveEl.style.color = '#00ff44'; }
+          if (isNew || forceRender) renderSignalUI(market, st.activeId);
+          return true;
+        }
+      } catch (err) {}
+    }
+    if (market === currentMarket) {
+      liveEl.textContent = 'SYNC'; liveEl.style.color = '#ffe600';
+      if (!st.history.length) {
+        const fallbackId = computePeriodId(market, getTimerState(market));
+        if (fallbackId !== st.activeId || forceRender) { st.activeId = fallbackId; renderSignalUI(market, fallbackId); }
+      } else if (forceRender) renderSignalUI(market, st.activeId); /* নেট না থাকলে শেষ সঠিক সিগন্যালটাই থাকবে */
+    }
+    return false;
+  }
+
+  function switchMarket(mkt) {
+    currentMarket = mkt;
+    document.getElementById('mktLabelTxt').textContent = MARKET_CFG[mkt].label;
+    const sTxt = String(getTimerState(mkt).remaining).padStart(2, '0');
+    document.getElementById('tmr').textContent = `${sTxt}s`;
+    document.getElementById('timerSmallPill').textContent = `D:${sTxt}`;
+    fetchMarketApi(mkt, true);
+  }
+  document.getElementById('mktToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); switchMarket(currentMarket === '30S' ? '1M' : '30S'); });
+  document.getElementById('rescanBtn').addEventListener('click', (e) => { e.stopPropagation(); fetchMarketApi(currentMarket, true); });
+  document.getElementById('apiSyncPill').addEventListener('click', (e) => {
+    e.stopPropagation();
+    userNudgeSec = userNudgeSec === 0 ? 1 : (userNudgeSec === 1 ? -1 : 0);
+    const sTxt = String(getTimerState(currentMarket).remaining).padStart(2, '0');
+    document.getElementById('tmr').textContent = `${sTxt}s`;
+    document.getElementById('timerSmallPill').textContent = `D:${sTxt}`;
+    document.getElementById('sysLiveTxt').textContent = userNudgeSec === 0 ? 'LIVE' : `${userNudgeSec > 0 ? '+' : ''}${userNudgeSec}S`;
+  });
+
+  function startDualMarketEngine() {
+    renderWinChart(); fetchMarketApi('30S', true); fetchMarketApi('1M', false);
+    let lastEmittedSec = null;
+    setInterval(() => {
+      const nowSec = Math.floor((Date.now() + serverOffsetMs) / 1000) + userNudgeSec;
+      if (lastEmittedSec !== null && nowSec <= lastEmittedSec) return;
+      lastEmittedSec = nowSec;
+      ['30S', '1M'].forEach(mkt => {
+        const timerSt = getTimerState(mkt), ms = marketState[mkt];
+        if (mkt === currentMarket) {
+          const sTxt = String(timerSt.remaining).padStart(2, '0');
+          document.getElementById('tmr').textContent = `${sTxt}s`;
+          document.getElementById('timerSmallPill').textContent = `D:${sTxt}`;
+        }
+        if (ms.lastPeriodIdx !== null && timerSt.periodIndex !== ms.lastPeriodIdx) {
+          /* এখানে পুরনো ডেটা দিয়ে সিগন্যাল বদলায় না; নতুন রেজাল্ট এলে fetchMarketApi পিরিয়ড + সিগন্যাল একসাথে বদলাবে */
+          setTimeout(() => fetchMarketApi(mkt, false), 1500);
+          setTimeout(() => fetchMarketApi(mkt, false), 3500);
+        }
+        ms.lastPeriodIdx = timerSt.periodIndex;
+      });
+    }, 150);
+    setInterval(() => { fetchMarketApi(currentMarket, false); }, 2500);
+  }
+
+  /* ব্যাকগ্রাউন্ড পার্টিকেল এনিমেশন */
+  const canvas = document.getElementById('war-canvas'), ctx = canvas.getContext('2d'), particles = [];
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas); resizeCanvas();
+  for (let i = 0; i < 34; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.2 + 0.6, vy: -(Math.random() * 0.55 + 0.2), alpha: Math.random() * 0.5 + 0.2, col: i % 2 === 0 ? '#ffd700' : '#00ff88' });
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.y += p.vy; if (p.y < 0) { p.y = canvas.height; p.x = Math.random() * canvas.width; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.col; ctx.fill();
+    });
+    ctx.globalAlpha = 1; requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+})();
+</script><button type="button" id="login-reveal" aria-pressed="false" aria-label="পাসওয়ার্ড দেখুন" style="position: fixed; z-index: 10001; width: 34px; height: 34px; padding: 7px; place-items: center; border: 1px solid rgb(196, 217, 232); border-radius: 11px; background: linear-gradient(rgb(255, 255, 255), rgb(237, 247, 252)); color: rgb(66, 97, 124); box-shadow: rgba(30, 64, 100, 0.12) 0px 2px 8px; cursor: pointer; display: grid; left: 206px; top: 269px;"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg></button>
+
+<style>
+  html, body {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+  }
+</style>
+<script>
+(function(){
+  var __OWNER__ = "";
+  var __CHANNEL__ = "";
+  var __WARN__ = "";
+  if (window.top !== window.self) { window.top.location = window.self.location; }
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); alert(__WARN__); });
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  document.addEventListener('selectstart', function(e){ e.preventDefault(); });
+  ['copy','cut','paste'].forEach(function(ev){
+    document.addEventListener(ev, function(e){ e.preventDefault(); });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); alert(__WARN__); return false; }
+    if (e.ctrlKey && e.shiftKey && ['I','J','C','K','i','j','c','k'].includes(e.key)) { e.preventDefault(); alert(__WARN__); return false; }
+    if (e.ctrlKey && ['u','U','s','S','c','C','a','A','p','P'].includes(e.key)) { e.preventDefault(); alert(__WARN__); return false; }
+    if (e.metaKey && e.altKey && ['I','J','C','U','i','j','c','u'].includes(e.key)) { e.preventDefault(); alert(__WARN__); return false; }
+  });
+  setInterval(function(){
+    if (window.outerWidth - window.innerWidth > 160 || window.outerHeight - window.innerHeight > 160) {
+      document.body.innerHTML = '<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:#050505;color:#ff4d4d;font-family:sans-serif;text-align:center;padding:20px;"><h1></p><div style="margin-top:14px;padding:12px 24px;background:#16a34a;color:#fff;border-radius:8px;font-weight:bold;font-size:18px;"></div></div>';
+    }
+  }, 500);
+  console.clear();
+  console.log("%c" + __WARN__, "color:red;font-size:18px;font-weight:bold;");
+})();
+</script></body></html>
